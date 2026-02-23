@@ -1,0 +1,67 @@
+installation command for typescript for globally installation
+      
+        npm i -g typescript 
+
+installation of new project 
+
+       npm init --y
+
+installation of typescript for specific project 
+
+    npm i typescript --save
+
+
+creat of tsconfig file 
+
+    npx tsc  --init
+
+checking version of typescript 
+
+    tsc --v 
+
+ts config file explanation
+
+| Option                                       | What It Does                                                   | When to Use                            | Needed For                                  |
+| -------------------------------------------- | -------------------------------------------------------------- | -------------------------------------- | ------------------------------------------- |
+| `"lib": ["esnext"]`                          | Defines built-in JS environment types (ES features, DOM, etc.) | When targeting specific JS environment | Node (`esnext`) / Browser (`dom`, `esnext`) |
+| `"types": ["node"]`                          | Loads type definitions from installed `@types` packages        | Node.js backend apps                   | Node backend                                |
+| `"sourceMap": true`                          | Generates `.map` files for debugging TS in browser             | During development                     | Dev builds                                  |
+| `"declaration": true`                        | Generates `.d.ts` files                                        | When building reusable libraries       | NPM packages                                |
+| `"declarationMap": true`                     | Creates source maps for `.d.ts` files                          | Library development                    | NPM packages                                |
+| `"noUncheckedIndexedAccess": true`           | Adds `undefined` when accessing arrays/objects by index        | Large-scale strict apps                | Enterprise apps                             |
+| `"exactOptionalPropertyTypes": true`         | Makes optional properties strictly optional                    | For precise object typing              | Strict projects                             |
+| `"noImplicitReturns": true`                  | Ensures every function path returns a value                    | Clean, predictable code                | Recommended                                 |
+| `"noImplicitOverride": true`                 | Requires `override` keyword in subclasses                      | OOP-heavy projects                     | Class-based apps                            |
+| `"noUnusedLocals": true`                     | Errors on unused variables                                     | Clean code enforcement                 | Recommended                                 |
+| `"noUnusedParameters": true`                 | Errors on unused function parameters                           | Clean code enforcement                 | Recommended                                 |
+| `"noFallthroughCasesInSwitch": true`         | Prevents accidental switch case fall-through                   | Safer switch statements                | Recommended                                 |
+| `"noPropertyAccessFromIndexSignature": true` | Prevents unsafe object property access                         | Advanced type safety                   | Large apps                                  |
+| `"jsx": "react-jsx"`                         | Enables JSX support                                            | React projects                         | React apps                                  |
+| `"verbatimModuleSyntax": true`               | Preserves import/export syntax exactly                         | Advanced bundler setups                | Modern builds                               |
+| `"isolatedModules": true`                    | Ensures each file compiles independently                       | Required for Vite/Next/Babel           | Frontend frameworks                         |
+| `"noUncheckedSideEffectImports": true`       | Prevents importing files that only execute side effects        | Strict architecture setups             | Rare use                                    |
+| `"moduleDetection": "force"`                 | Forces all files to be treated as modules                      | Modern ESM projects                    | Advanced setups                             |
+
+
+
+Quick Recommendation for You (Frontend + React Goal)
+
+Since you're transitioning into React:
+
+✅ Must Have for React
+
+      "jsx": "react-jsx"
+
+      "isolatedModules": true
+
+      "noUnusedLocals": true
+
+       "noUnusedParameters": true
+
+       "noImplicitReturns": true
+
+✅ For Node Backend
+
+"types": ["node"]
+
+"lib": ["esnext"]
